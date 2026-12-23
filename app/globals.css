@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@import "@fontsource-variable/schibsted-grotesk";
+
+@theme inline {
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-ink: #1a212b;
+  --color-soft: #5a6472;
+  --color-line: #dce0e5;
+  --color-wash: #eef0f3;
+  --color-ok: #17734a;
+  --color-ok-bg: #dcf1e5;
+  --color-fix: #a03c10;
+  --color-fix-bg: #fde6d8;
+}
+:root { --primary: #0b4f6c; --on-primary: #fff; --primary-ink: #0b4f6c; --secondary: #f2a541; --on-secondary: #14181f; }
+
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-wash font-sans text-ink antialiased; }
+  button, label[role="button"], select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--primary-ink); outline-offset: 2px; }
+  .on-brand :focus-visible { outline-color: var(--on-primary); }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
+}
+@layer components {
+  .btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 text-[15px] font-semibold whitespace-nowrap transition-colors disabled:opacity-45; }
+  .btn-main { @apply bg-primary text-on-primary hover:brightness-110; }
+  .btn-line { @apply border border-line bg-white text-ink hover:border-soft; }
+  .btn-ghost { @apply text-soft hover:bg-wash hover:text-ink; }
+  .field { @apply min-h-11 w-full rounded-md border border-[#b9c0c9] bg-white px-3 text-base text-ink placeholder:text-[#7b8593]; }
+  textarea.field { @apply py-2.5 leading-relaxed; }
+}
+.brand-shift { transition: background-color .35s, color .35s, border-color .35s; }
+
+/* O carimbo: o momento em que a aprovação vira registro. */
+@keyframes carimbo { 0% { transform: rotate(-4deg) scale(2.3); opacity: 0 } 60% { transform: rotate(-9deg) scale(.94); opacity: 1 } 100% { transform: rotate(-8deg) scale(1) } }
+.carimbo { transform: rotate(-8deg); animation: carimbo .38s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes chega { from { opacity: 0; transform: translateY(10px) } }
+.chega { animation: chega .3s ease-out both; }
+@keyframes reels { from { transform: scale(1) } to { transform: scale(1.14) } }
+.reels-play { animation: reels 8s linear infinite alternate; }
+@keyframes barra { from { width: 0 } to { width: 100% } }
+.reels-bar { animation: barra 8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
